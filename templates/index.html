@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASAI SUSHI — Астана & Алматы | Халал суши жеткізу</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f0e0d;
+      --bg-card: #181615;
+      --accent: #f9623b;
+      --accent-hover: #e44e27;
+      --gold: #f5b942;
+      --cream: #faf7f2;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      background-color: #faf7f2;
+      color: #1c1917;
+      overflow-x: hidden;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(95deg, rgba(15, 14, 13, 0.94) 0%, rgba(15, 14, 13, 0.78) 48%, rgba(15, 14, 13, 0.25) 100%);
+    }
+    .card-lift {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -12px rgba(28, 25, 23, 0.14);
+    }
+    .pulse-soft {
+      animation: pulseSoft 2.6s ease-in-out infinite;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .drawer-enter {
+      animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- TOP PROMO BAR -->
+  <div class="bg-[#181615] text-white text-xs sm:text-sm py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#f9623b] text-white text-[11px] font-bold">%</span>
+        <span id="promo-banner-text">Алғашқы тапсырысқа -30% жеңілдік • Промокод автоматты түрде қосылады</span>
+      </div>
+      <div class="flex items-center gap-3 text-stone-300 text-xs">
+        <span class="inline-flex items-center gap-1 text-emerald-400 font-semibold">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span id="halal-top-label">100% Халал</span>
+        </span>
+        <button id="open-halal-modal-top" class="underline hover:text-white transition" type="button">
+          <span id="halal-info-link">Сүзгі туралы</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <header class="sticky top-0 z-40 bg-white/92 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+     
+      <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+        <a href="#hero" class="flex items-center gap-2 shrink-0">
+          <span class="w-9 h-9 rounded-xl bg-[#181615] text-[#f9623b] flex items-center justify-center font-black text-lg tracking-tighter">A</span>
+          <div class="leading-none">
+
+
+            <span class="block font-black text-base sm:text-lg tracking-tight text-[#181615]">ASAI</span>
+            <span class="block text-[10px] font-semibold tracking-[0.22em] text-[#f9623b] uppercase">SUSHI</span>
+          </div>
+        </a>
+
+       
+        <div class="flex items-center bg-stone-100 rounded-full p-0.5 border border-stone-200/80 shrink-0">
+          <button type="button" data-city="astana" class="city-btn px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition bg-white text-[#181615] shadow-sm">
+            Астана
+          </button>
+
+          
+          <button type="button" data-city="almaty" class="city-btn px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition text-stone-500 hover:text-stone-900">
+            Алматы
+          </button>
+        </div>
+      </div>
+
+
+      
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-stone-600">
+        <a href="#sets-section" class="hover:text-[#f9623b] transition" id="nav-sets">Сеттер</a>
+        <a href="#menu-section" class="hover:text-[#f9623b] transition" id="nav-rolls">Роллы</a>
+        <a href="#drinks-section" class="hover:text-[#f9623b] transition" id="nav-drinks">Сусындар</a>
+        <a href="#sauces-section" class="hover:text-[#f9623b] transition" id="nav-sauces">Соустар</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="flex items-center bg-stone-100 rounded-full p-0.5 border border-stone-200/80">
+          <button type="button" data-lang="kk" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition bg-[#181615] text-white">
+            ҚАЗ
+          </button>
+          <button type="button" data-lang="ru" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition text-stone-500 hover:text-stone-900">
+            РУС
+          </button>
+        </div>
+
+        <button type="button" id="open-cart-btn" class="inline-flex items-center gap-2 bg-[#f9623b] hover:bg-[#e44e27] text-white font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-full shadow-md shadow-orange-500/20 transition cursor-pointer">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span id="cart-btn-label" class="hidden sm:inline">Себет</span>
+          <span id="cart-count-badge" class="bg-white/25 text-white px-1.5 py-0.5 rounded-full text-[11px] font-extrabold leading-none">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  
+    <section id="hero" class="relative bg-[#0f0e0d] text-white overflow-hidden">
+      <div class="absolute inset-0">
+        <img
+          src="/static/images/hero.jpg"
+          alt="Fresh sushi platter"
+          class="w-full h-full object-cover object-center opacity-85"
+        />
+        <div class="hero-gradient absolute inset-0"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="max-w-2xl">
+
+          <div class="inline-flex flex-wrap items-center gap-2 mb-5">
+            <span class="pulse-soft inline-flex items-center gap-1.5 bg-[#f9623b] text-white text-xs font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wide shadow-lg">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span id="hero-bonus-badge">Алғашқы тапсырысқа -30%</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm border border-white/20 text-stone-200 text-xs font-semibold px-3 py-1.5 rounded-full">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#f5b942]"></i>
+              <span id="hero-city-eta">Астана • 35–45 мин жеткізу</span>
+            </span>
+          </div>
+
+          <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.06] mb-5">
+            Балғын халал суши — <span class="text-[#f9623b]">жаңа деңгейде</span>
+          </h1>
+          <p id="hero-subtitle" class="text-base sm:text-lg text-stone-300 leading-relaxed mb-8 max-w-xl">
+            Үлкен мерекелік сеттер, таңдаулы лосось пен тунец роллылары, салқын сусындар және таза халал соустар. Астана мен Алматы бойынша жылдам жеткіземіз.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#sets-section" class="inline-flex items-center gap-2 bg-[#f9623b] hover:bg-[#e44e27] text-white font-bold px-6 py-3.5 rounded-full text-sm sm:text-base shadow-xl shadow-orange-600/25 transition">
+              <span id="hero-cta-primary">Сеттерді таңдау</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#menu-section" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3.5 rounded-full text-sm sm:text-base backdrop-blur-sm transition">
+              <span id="hero-cta-secondary">Толық мәзір</span>
+            </a>
+          </div>
+        </div>
+
+
+
+        <div class="mt-12 pt-8 border-t border-white/15">
+          <p id="flow-heading" class="text-[11px] font-bold uppercase tracking-[0.2em] text-stone-400 mb-4">Тапсырыс беру жолы</p>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
+
+
+            <button type="button" data-step="hero" class="flow-step text-left bg-white/10 hover:bg-white/15 border border-[#f9623b]/60 rounded-2xl p-3 backdrop-blur-sm transition">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#f9623b] text-white text-xs font-extrabold mb-1.5">a</span>
+
+              <span id="step-1-title" class="block text-xs sm:text-sm font-bold text-white">Сайтқа кіру</span>
+            </button>
+            <button type="button" data-step="menu-section" class="flow-step text-left bg-white/5 hover:bg-white/15 border border-white/15 rounded-2xl p-3 backdrop-blur-sm transition">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/15 text-white text-xs font-extrabold mb-1.5">b</span>
+              <span id="step-2-title" class="block text-xs sm:text-sm font-bold text-white">Мәзір таңдау</span>
+            </button>
+            <button type="button" data-step="sets-section" class="flow-step text-left bg-white/5 hover:bg-white/15 border border-white/15 rounded-2xl p-3 backdrop-blur-sm transition">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/15 text-white text-xs font-extrabold mb-1.5">c</span>
+              <span id="step-3-title" class="block text-xs sm:text-sm font-bold text-white">Ұнаған сет</span>
+            </button>
+            <button type="button" data-step="open-cart" class="flow-step text-left bg-white/5 hover:bg-white/15 border border-white/15 rounded-2xl p-3 backdrop-blur-sm transition">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/15 text-white text-xs font-extrabold mb-1.5">d</span>
+
+
+              <span id="step-4-title" class="block text-xs sm:text-sm font-bold text-white">Тапсырыс беру</span>
+            </button>
+            <button type="button" data-step="open-tracker" class="flow-step text-left bg-white/5 hover:bg-white/15 border border-white/15 rounded-2xl p-3 backdrop-blur-sm transition col-span-2 sm:col-span-1">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/80 text-white text-xs font-extrabold mb-1.5">e</span>
+
+
+              <span id="step-5-title" class="block text-xs sm:text-sm font-bold text-white">Жеткізіледі</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sets-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span id="sets-eyebrow" class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#f9623b]">Басты беттегі хитіміз</span>
+
+
+          <h2 id="sets-heading" class="text-3xl sm:text-4xl font-black tracking-tight text-[#181615] mt-1">Үлкен суши сеттер</h2>
+
+
+        </div>
+        <div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3.5 py-2 rounded-full text-xs font-semibold">
+          <i data-lucide="badge-check" class="w-4 h-4 text-emerald-600"></i>
+
+
+          <span id="sets-note">Барлық сеттер 100% халал құраммен жиналады</span>
+        </div>
+      </div>
+
+      <div id="featured-set-container" class="mb-8"></div>
+
+      <div id="sets-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <section id="menu-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
+        <div>
+
+          <span id="rolls-eyebrow" class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#f9623b]">Балғын балық & көкөніс</span>
+          <h2 id="rolls-heading" class="text-3xl sm:text-4xl font-black tracking-tight text-[#181615] mt-1">Роллы және маки</h2>
+
+          <p id="rolls-subtitle" class="text-sm text-stone-500 mt-1">Түпнұсқа бағамен • Харам өнімдер (краб, асшаян/креветка) сүзіліп алынып тасталған</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative flex-1 sm:w-64 min-w-[200px]">
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="menu-search"
+
+              type="text"
+              placeholder="Іздеу..."
+              class="w-full pl-9 pr-4 py-2.5 rounded-full bg-white border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#f9623b]/30 focus:border-[#f9623b]"
+            />
+
+
+
+
+
+
+          </div>
+          <button type="button" id="open-halal-modal-menu" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold transition">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span id="halal-filter-btn">Халал сүзгі</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6">
+        <button type="button" data-filter="all" class="roll-filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#181615] text-white">Барлығы</button>
+        <button type="button" data-filter="hit" class="roll-filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-white border border-stone-200 text-stone-700 hover:border-stone-400">🔥 Хит</button>
+
+
+        <button type="button" data-filter="spicy" class="roll-filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-white border border-stone-200 text-stone-700 hover:border-stone-400">🌶 Ащы / Острый</button>
+
+
+        <button type="button" data-filter="maki" class="roll-filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-white border border-stone-200 text-stone-700 hover:border-stone-400">Маки</button>
+
+
+        <button type="button" data-filter="veg" class="roll-filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-white border border-stone-200 text-stone-700 hover:border-stone-400">🌱 Веган</button>
+      </div>
+
+      <div id="rolls-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      <div id="rolls-empty" class="hidden text-center py-12 bg-white rounded-3xl border border-stone-200">
+
+
+        <p id="rolls-empty-text" class="text-stone-500 text-sm font-medium">Ештеңе табылмады. Басқа сөзді іздеп көріңіз.</p>
+      </div>
+    </section>
+
+    <!-- DRINKS SECTION -->
+    <section id="drinks-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+      <div class="bg-[#181615] text-white rounded-3xl p-6 sm:p-8 lg:p-10 overflow-hidden relative">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 relative z-10">
+          <div>
+            <span id="drinks-eyebrow" class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#f5b942]">Салқын сусындар</span>
+
+
+            <h2 id="drinks-heading" class="text-3xl sm:text-4xl font-black tracking-tight mt-1">Сусындар</h2>
+            <p id="drinks-subtitle" class="text-sm text-stone-300 mt-1.5">Көлемін таңдаңыз: 0.5 л — 500 ₸ • 1 л — 700 ₸ • 1.5 л — 900 ₸ • 2 л — 1 200 ₸</p>
+
+
+          </div>
+          <img
+            src="/static/images/sauces_drinks.jpg"
+            alt="Cold drinks and sauces"
+
+
+            class="w-full lg:w-64 h-36 object-cover rounded-2xl border border-white/10 shadow-lg"
+          />
+        </div>
+
+        <div id="drinks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10"></div>
+      </div>
+    </section>
+
+    <!-- SAUCES SECTION -->
+    <section id="sauces-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20">
+
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span id="sauces-eyebrow" class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#f9623b]">Дәмді толықтыр</span>
+
+
+          <h2 id="sauces-heading" class="text-3xl sm:text-4xl font-black tracking-tight text-[#181615] mt-1">Халал соустар</h2>
+
+
+          <p id="sauces-subtitle" class="text-sm text-stone-500 mt-1">Түпнұсқа бағамен • Алкоголь/мирин қосылуы мүмкін соустар (Унаги, Хойсин, Шогояки) алынып тасталған</p>
+        </div>
+      </div>
+
+      <div id="sauces-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#181615] text-stone-300 border-t border-white/10">
+
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+
+
+        <div class="flex items-center gap-2 mb-2">
+
+
+          <span class="w-8 h-8 rounded-lg bg-[#f9623b] text-white flex items-center justify-center font-black">A</span>
+
+
+          <span class="font-black text-white text-lg tracking-tight">ASAI SUSHI</span>
+        </div>
+        <p id="footer-desc" class="text-xs sm:text-sm text-stone-400 max-w-md">
+          Астана мен Алматыдағы халал суши және роллы жеткізу қызметі. Алғашқы тапсырысқа 30% жеңілдік!
+        </p>
+      </div>
+
+
+      <div class="flex flex-wrap gap-6 text-xs sm:text-sm">
+
+        
+        <div>
+          <p class="text-white font-bold mb-1">Астана</p>
+
+
+          <p class="text-stone-400">Мәңгілік Ел 55 • 10:00–00:00</p>
+          <p class="text-stone-400">+7 (7172) 55-24-00</p>
+        </div>
+        <div>
+          <p class="text-white font-bold mb-1">Алматы</p>
+          <p class="text-stone-400">Абай даңғылы 109 • 10:00–00:00</p>
+
+
+          <p class="text-stone-400">+7 (727) 310-24-00</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cart-overlay" class="fixed inset-0 z-50 hidden">
+    <div id="cart-backdrop" class="absolute inset-0 bg-black/55 backdrop-blur-xs"></div>
+    <aside class="drawer-enter relative ml-auto w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
+
+
+      <!-- Cart Header -->
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <h3 id="cart-title" class="font-black text-lg text-[#181615]">Сіздің себетіңіз</h3>
+          <p id="cart-city-label" class="text-xs text-stone-500">Астана • Жеткізу 35–45 мин</p>
+        </div>
+
+
+        <button type="button" id="close-cart-btn" class="w-9 h-9 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-600 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+
+
+        </button>
+      </div>
+
+      <!-- Cart Body -->
+      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+
+
+        <div id="cart-items-list" class="space-y-3"></div>
+
+
+        <div id="cart-empty-state" class="text-center py-14">
+          <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-stone-100 flex items-center justify-center text-stone-400">
+            <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+
+
+          </div>
+          <p id="cart-empty-title" class="font-bold text-stone-800">Себет әзірге бос</p>
+          <p id="cart-empty-desc" class="text-xs text-stone-500 mt-1">Ұнаған сет немесе роллыны таңдаңыз</p>
+
+
+        </div>
+
+        <!-- First Order 30% Discount Card -->
+        <div id="discount-box" class="hidden bg-orange-50 border border-orange-200 rounded-2xl p-3.5">
+
+
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" id="first-order-toggle" checked class="mt-0.5 w-4 h-4 accent-[#f9623b] rounded" />
+            <div>
+              <span id="discount-title" class="block text-sm font-extrabold text-[#181615]">Алғашқы тапсырыс: -30% жеңілдік!</span>
+              <span id="discount-desc" class="block text-xs text-stone-600">Жаңа клиенттерге берілетін бонус автоматты түрде есептеледі.</span>
+            </div>
+          </label>
+        </div>
+
+
+
+        <form id="checkout-form" class="hidden space-y-3 pt-2 border-t border-stone-200">
+          <h4 id="checkout-heading" class="font-extrabold text-sm text-[#181615]">Жеткізу мәліметтері</h4>
+
+
+          <div>
+            <label id="label-name" class="block text-xs font-semibold text-stone-600 mb-1">Аты-жөніңіз</label>
+            <input id="input-name" type="text" required placeholder="Мысалы: Дәурен" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-[#f9623b] focus:ring-2 focus:ring-[#f9623b]/20" />
+          </div>
+          <div>
+            <label id="label-phone" class="block text-xs font-semibold text-stone-600 mb-1">Телефон нөмірі</label>
+            <input id="input-phone" type="tel" required placeholder="+7 700 000 00 00" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-[#f9623b] focus:ring-2 focus:ring-[#f9623b]/20" />
+          </div>
+          <div>
+            <label id="label-address" class="block text-xs font-semibold text-stone-600 mb-1">Мекенжай</label>
+            <input id="input-address" type="text" required placeholder="Қонаев көшесі 10, пәтер 24" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-[#f9623b] focus:ring-2 focus:ring-[#f9623b]/20" />
+          </div>
+          <div>
+            <label id="label-payment" class="block text-xs font-semibold text-stone-600 mb-1">Төлем тәсілі</label>
+            <select id="input-payment" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm bg-white focus:outline-none focus:border-[#f9623b]">
+              <option value="kaspi">Kaspi QR / Kaspi Pay</option>
+              <option value="card">Банк картасы</option>
+              <option value="cash">Қолма-қол ақша</option>
+            </select>
+          </div>
+        </form>
+      </div>
+
+      <div id="cart-footer" class="hidden border-t border-stone-200 px-5 py-4 bg-stone-50 space-y-2.5">
+        <div class="flex justify-between text-xs text-stone-600">
+          <span id="summary-subtotal-label">Тауарлар сомасы</span>
+          <span id="summary-subtotal" class="font-semibold">0 ₸</span>
+        </div>
+        <div id="summary-discount-row" class="flex justify-between text-xs text-emerald-700 font-semibold">
+          <span id="summary-discount-label">Алғашқы тапсырыс (-30%)</span>
+          <span id="summary-discount">-0 ₸</span>
+        </div>
+        <div class="flex justify-between text-xs text-stone-600">
+          <span id="summary-delivery-label">Жеткізу</span>
+          <span id="summary-delivery" class="font-semibold">Тегін</span>
+        </div>
+        <div class="flex justify-between text-base font-black text-[#181615] pt-2 border-t border-stone-200">
+          <span id="summary-total-label">Төлеуге</span>
+          <span id="summary-total">0 ₸</span>
+        </div>
+        <button type="submit" form="checkout-form" id="place-order-btn" class="w-full bg-[#f9623b] hover:bg-[#e44e27] text-white font-extrabold py-3.5 rounded-full text-sm shadow-lg shadow-orange-500/25 transition cursor-pointer">
+          Тапсырыс беру
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <div id="tracker-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div id="tracker-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-xs"></div>
+    <div class="fade-in relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden">
+      <div class="bg-[#181615] text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <span id="tracker-badge" class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#f5b942] mb-1">Тапсырыс № 2026</span>
+          <h3 id="tracker-title" class="text-xl font-black">Жеткізу мәртебесі</h3>
+        </div>
+        <button type="button" id="close-tracker-btn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="bg-stone-50 rounded-2xl p-4 border border-stone-200/80 flex items-center justify-between gap-4">
+          <div>
+            <p id="tracker-eta-label" class="text-xs text-stone-500 font-medium">Күтілетін уақыт</p>
+            <p id="tracker-eta-value" class="text-2xl font-black text-[#181615]">35–45 мин</p>
+          </div>
+          <div class="text-right">
+            <p id="tracker-city-label" class="text-xs text-stone-500 font-medium">Қала</p>
+            <p id="tracker-city-value" class="text-sm font-extrabold text-[#f9623b]">Астана</p>
+          </div>
+        </div>
+
+        <div class="space-y-3" id="tracker-steps"></div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-stone-200 gap-3">
+          <button type="button" id="tracker-next-step-btn" class="flex-1 bg-[#181615] hover:bg-stone-800 text-white font-bold text-xs sm:text-sm py-3 rounded-full transition cursor-pointer">
+            Келесі қадам (Симуляция)
+          </button>
+          <button type="button" id="tracker-close-footer-btn" class="px-5 py-3 rounded-full border border-stone-200 text-stone-700 font-bold text-xs sm:text-sm hover:bg-stone-50 transition cursor-pointer">
+            Жабу
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="halal-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div id="halal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-xs"></div>
+    <div class="fade-in relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden">
+      <div class="bg-emerald-900 text-white px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shield-check" class="w-6 h-6 text-emerald-300"></i>
+          <h3 id="halal-modal-title" class="text-lg font-black">Халал сүзгісі бойынша ақпарат</h3>
+        </div>
+        <button type="button" id="close-halal-modal-btn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-stone-700 max-h-[70vh] overflow-y-auto">
+        <p id="halal-modal-intro" class="leading-relaxed">
+          Қазақстандағы Ханафи мазһабының талаптарына сай болуы үшін мәзірден күмәнді теңіз өнімдері (краб, асшаян/креветка) мен құрамында алкоголь/мирин/саке болуы мүмкін дәстүрлі соустар алынып тасталды.
+        </p>
+        <div class="bg-red-50 border border-red-200 rounded-2xl p-4">
+          <h4 id="halal-removed-rolls-title" class="font-extrabold text-red-900 mb-2">Алынып тасталған роллылар (6):</h4>
+          <ul id="halal-removed-rolls-list" class="list-disc pl-5 space-y-1 text-xs text-red-800"></ul>
+        </div>
+        <div class="bg-red-50 border border-red-200 rounded-2xl p-4">
+          <h4 id="halal-removed-sauces-title" class="font-extrabold text-red-900 mb-2">Алынып тасталған соустар (3):</h4>
+          <ul id="halal-removed-sauces-list" class="list-disc pl-5 space-y-1 text-xs text-red-800"></ul>
+        </div>
+        <button type="button" id="halal-ok-btn" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-full text-sm transition cursor-pointer">
+          Түсінікті
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-[#181615] text-white px-5 py-3 rounded-full shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-white/10">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-text">Қосылды!</span>
+  </div>
+
+  <script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    const I18N = {
+      kk: {
+        promoBanner: 'Алғашқы тапсырысқа -30% жеңілдік • Промокод автоматты түрде қосылады',
+        halalTop: '100% Халал',
+        halalInfoLink: 'Сүзгі туралы',
+        navSets: 'Сеттер',
+        navRolls: 'Роллы',
+        navDrinks: 'Сусындар',
+        navSauces: 'Соустар',
+        cartBtn: 'Себет',
+        heroBonusBadge: 'Алғашқы тапсырысқа -30%',
+        heroCityEta: (city) => `${city === 'astana' ? 'Астана' : 'Алматы'} • 35–45 мин жеткізу`,
+        heroTitleHtml: 'Балғын халал суши — <span class="text-[#f9623b]">жаңа деңгейде</span>',
+        heroSubtitle: 'Үлкен мерекелік сеттер, таңдаулы лосось пен тунец роллылары, салқын сусындар және таза халал соустар. Астана мен Алматы бойынша жылдам жеткіземіз.',
+        heroCtaPrimary: 'Сеттерді таңдау',
+        heroCtaSecondary: 'Толық мәзір',
+        flowHeading: 'Тапсырыс беру жолы',
+        step1: 'Сайтқа кіру',
+        step2: 'Мәзір таңдау',
+        step3: 'Ұнаған сет',
+        step4: 'Тапсырыс беру',
+        step5: 'Жеткізіледі',
+        setsEyebrow: 'Басты беттегі хитіміз',
+        setsHeading: 'Үлкен суши сеттер',
+        setsNote: 'Барлық сеттер 100% халал құраммен жиналады',
+        rollsEyebrow: 'Балғын балық & көкөніс',
+        rollsHeading: 'Роллы және маки',
+        rollsSubtitle: 'Түпнұсқа бағамен • Харам өнімдер (краб, асшаян/креветка) сүзіліп алынып тасталған',
+        searchPlaceholder: 'Ролл іздеу...',
+        halalFilterBtn: 'Халал сүзгі',
+        filterAll: 'Барлығы',
+        filterHit: '🔥 Хит',
+        filterSpicy: '🌶 Ащы',
+        filterMaki: 'Маки',
+        filterVeg: '🌱 Веган',
+        rollsEmpty: 'Ештеңе табылмады. Басқа сөзді іздеп көріңіз.',
+        drinksEyebrow: 'Салқын сусындар',
+        drinksHeading: 'Сусындар',
+        drinksSubtitle: 'Көлемін таңдаңыз: 0.5 л — 500 ₸ • 1 л — 700 ₸ • 1.5 л — 900 ₸ • 2 л — 1 200 ₸',
+        saucesEyebrow: 'Дәмді толықтыр',
+        saucesHeading: 'Халал соустар',
+
+        saucesSubtitle: 'Түпнұсқа бағамен • Алкоголь/мирин қосылуы мүмкін соустар (Унаги, Хойсин, Шогояки) алынып тасталған',
+        footerDesc: 'Астана мен Алматыдағы халал суши және роллы жеткізу қызметі. Алғашқы тапсырысқа 30% жеңілдік!',
+        addToCart: 'Себетке қосу',
+        addedToast: 'Себетке қосылды',
+        cartTitle: 'Сіздің себетіңіз',
+        cartEmptyTitle: 'Себет әзірге бос',
+        cartEmptyDesc: 'Ұнаған сет немесе роллыны таңдаңыз',
+        discountTitle: 'Алғашқы тапсырыс: -30% жеңілдік!',
+        discountDesc: 'Жаңа клиенттерге берілетін бонус автоматты түрде есептеледі.',
+        checkoutHeading: 'Жеткізу мәліметтері',
+        labelName: 'Аты-жөніңіз',
+
+        placeholderName: 'Мысалы: Дәурен',
+        labelPhone: 'Телефон нөмірі',
+        labelAddress: 'Мекенжай',
+        placeholderAddressAstana: 'Қонаев көшесі 10, пәтер 24',
+        placeholderAddressAlmaty: 'Абай даңғылы 45, пәтер 12',
+        labelPayment: 'Төлем тәсілі',
+        payKaspi: 'Kaspi QR / Kaspi Pay',
+        payCard: 'Банк картасы',
+        payCash: 'Қолма-қол ақша',
+
+        summarySubtotal: 'Тауарлар сомасы',
+        summaryDiscount: 'Алғашқы тапсырыс (-30%)',
+        summaryDelivery: 'Жеткізу',
+        freeDelivery: 'Тегін',
+        summaryTotal: 'Төлеуге',
+        placeOrder: 'Тапсырыс беру',
+        trackerTitle: 'Жеткізу мәртебесі',
+
+        trackerEtaLabel: 'Күтілетін уақыт',
+
+        trackerCityLabel: 'Қала',
+        trackerNextStep: 'Келесі қадам (Симуляция)',
+        trackerClose: 'Жабу',
+        trackerDoneTitle: 'Ас болсын! Тапсырыс жеткізілді.',
+
+        trackerSteps: [
+          { title: 'Тапсырыс қабылданды', desc: 'Оператор тапсырысыңызды растады.' },
+          { title: 'Асханада дайындалуда', desc: 'Шеф-повар балғын роллыларды орап жатыр.' },
+          { title: 'Курьер жолда', desc: 'Жылы термосөмкемен сізге қарай шықты.' },
+
+
+
+          { title: 'Жеткізілді!', desc: 'Тапсырыс сәтті тапсырылды. Ас болсын!' }
+        ],
+        halalModalTitle: 'Халал сүзгісі бойынша ақпарат',
+        halalModalIntro: 'Қазақстандағы Ханафи мазһабының талаптарына сай болуы үшін мәзірден күмәнді теңіз өнімдері (краб, асшаян/креветка) мен құрамында алкоголь/мирин/саке болуы мүмкін дәстүрлі соустар алынып тасталды.',
+        halalRemovedRollsTitle: 'Алынып тасталған роллылар (6):',
+        halalRemovedSaucesTitle: 'Алынып тасталған соустар (3):',
+
+
+        halalOk: 'Түсінікті',
+        gram: 'г',
+        liter: 'л',
+        cityAstana: 'Астана',
+        cityAlmaty: 'Алматы',
+        orderPrefix: 'Тапсырыс №',
+        selectVolume: 'Көлемін таңдаңыз:',
+        setContentsLabel: 'Құрамы:',
+
+
+        hitBadge: 'Хит',
+        spicyBadge: 'Ащы',
+        vegBadge: 'Веган',
+        newYearBadge: 'Жаңа жылдық хит',
+        orderSuccessToast: 'Тапсырыс сәтті қабылданды!'
+      },
+      ru: {
+        promoBanner: 'Скидка -30% на первый заказ • Бонус применяется автоматически',
+
+        halalTop: '100% Халяль',
+        halalInfoLink: 'О фильтре',
+        navSets: 'Сеты',
+        navRolls: 'Роллы',
+        navDrinks: 'Напитки',
+
+
+        navSauces: 'Соусы',
+        cartBtn: 'Корзина',
+        heroBonusBadge: 'Скидка -30% на первый заказ',
+        heroCityEta: (city) => `${city === 'astana' ? 'Астана' : 'Алматы'} • Доставка 35–45 мин`,
+        heroTitleHtml: 'Свежие халяль суши — <span class="text-[#f9623b]">новый уровень</span>',
+
+
+        heroSubtitle: 'Большие праздничные сеты, отборные роллы с лососем и тунцом, прохладные напитки и халяль-соусы. Быстрая доставка по Астане и Алматы.',
+        heroCtaPrimary: 'Выбрать сет',
+        heroCtaSecondary: 'Всё меню',
+        flowHeading: 'Как работает заказ',
+        step1: 'Вход на сайт',
+        step2: 'Выбор меню',
+        step3: 'Любимый сет',
+        step4: 'Оформление',
+        step5: 'Доставка',
+        setsEyebrow: 'Хит главной страницы',
+
+
+        setsHeading: 'Большие суши-сеты',
+        setsNote: 'Все сеты собраны из 100% халяль ингредиентов',
+        rollsEyebrow: 'Свежая рыба и овощи',
+        rollsHeading: 'Роллы и маки',
+        rollsSubtitle: 'По оригинальным ценам • Исключены не-халяль позиции (краб, креветка)',
+        searchPlaceholder: 'Поиск ролла...',
+        halalFilterBtn: 'Халяль фильтр',
+        filterAll: 'Все',
+        filterHit: '🔥 Хит',
+        filterSpicy: '🌶 Острый',
+
+
+        filterMaki: 'Маки',
+        filterVeg: '🌱 Веган',
+        rollsEmpty: 'Ничего не найдено. Попробуйте другой запрос.',
+        drinksEyebrow: 'Прохладительные напитки',
+        drinksHeading: 'Напитки',
+        drinksSubtitle: 'Выберите объём: 0.5 л — 500 ₸ • 1 л — 700 ₸ • 1.5 л — 900 ₸ • 2 л — 1 200 ₸',
+
+
+        saucesEyebrow: 'Дополните вкус',
+        saucesHeading: 'Халяль соусы',
+        saucesSubtitle: 'По оригинальным ценам • Исключены соусы с возможным мирином/алкоголем (Унаги, Хойсин, Шогояки)',
+        footerDesc: 'Доставка халяль суши и роллов в Астане и Алматы. Скидка 30% на первый заказ!',
+        addToCart: 'В корзину',
+        addedToast: 'Добавлено в корзину',
+        cartTitle: 'Ваша корзина',
+        cartEmptyTitle: 'Корзина пока пуста',
+        cartEmptyDesc: 'Выберите любимый сет или ролл из меню',
+        discountTitle: 'Первый заказ: скидка -30%!',
+        discountDesc: 'Бонус для новых клиентов рассчитывается автоматически.',
+        checkoutHeading: 'Данные для доставки',
+        labelName: 'Ваше имя',
+        placeholderName: 'Например: Даурен',
+        labelPhone: 'Номер телефона',
+
+        labelAddress: 'Адрес доставки',
+        placeholderAddressAstana: 'ул. Кунаева 10, кв. 24',
+        placeholderAddressAlmaty: 'пр. Абая 45, кв. 12',
+        labelPayment: 'Способ оплаты',
+        payKaspi: 'Kaspi QR / Kaspi Pay',
+        payCard: 'Банковская карта',
+        payCash: 'Наличные курьеру',
+        summarySubtotal: 'Сумма заказа',
+        summaryDiscount: 'Первый заказ (-30%)',
+        summaryDelivery: 'Доставка',
+        freeDelivery: 'Бесплатно',
+        summaryTotal: 'К оплате',
+        placeOrder: 'Оформить заказ',
+        trackerTitle: 'Статус доставки',
+        trackerEtaLabel: 'Ожидаемое время',
+
+
+        trackerCityLabel: 'Город',
+        trackerNextStep: 'Следующий шаг (Симуляция)',
+        trackerClose: 'Закрыть',
+        trackerDoneTitle: 'Приятного аппетита! Заказ доставлен.',
+        trackerSteps: [
+          { title: 'Заказ принят', desc: 'Оператор подтвердил ваш заказ.' },
+          { title: 'Готовится на кухне', desc: 'Шеф-повар крутит свежие роллы.' },
+          { title: 'Курьер в пути', desc: 'Заказ едет к вам в термосумке.' },
+          { title: 'Доставлено!', desc: 'Заказ успешно вручён. Приятного аппетита!' }
+        ],
+        halalModalTitle: 'Информация о халяль-фильтре',
+        halalModalIntro: 'В соответствии с требованиями ханафитского мазхаба в Казахстане из меню исключены краб, креветки и традиционные соусы, которые могут содержать мирин, саке или рисовое вино.',
+        halalRemovedRollsTitle: 'Исключённые роллы (6):',
+        halalRemovedSaucesTitle: 'Исключённые соусы (3):',
+        halalOk: 'Понятно',
+        gram: 'г',
+        liter: 'л',
+        cityAstana: 'Астана',
+        cityAlmaty: 'Алматы',
+        orderPrefix: 'Заказ №',
+        selectVolume: 'Выберите объём:',
+        setContentsLabel: 'Состав:',
+        hitBadge: 'Хит',
+        spicyBadge: 'Острый',
+        vegBadge: 'Веган',
+        newYearBadge: 'Новогодний хит',
+        orderSuccessToast: 'Заказ успешно оформлен!'
+      }
+    };
+
+    // =========================================================
+    // 2. DATA INVENTORY (Grounded in user screenshots & prompt)
+    // =========================================================
+    const IMG_NEW_YEAR = '/static/images/new_year_set.jpg';
+    const IMG_PARTY_SET = '/static/images/party_set.jpg';
+    const IMG_ROLLS = '/static/images/rolls.jpg';
+    const IMG_SAUCES_DRINKS = '/static/images/sauces_drinks.jpg';
+
+    const SETS = [
+      {
+        id: 'set-new-year',
+        featured: true,
+        price: 16990,
+        oldPrice: 19990,
+        pieces: 30,
+        image: IMG_NEW_YEAR,
+        name: { kk: 'Сет «Жаңа жыл»', ru: 'Сет «Новый год»' },
+        desc: {
+          kk: 'Мерекелік дастарханға арналған басты жиынтық: мол лососьті Филадельфия, балғын семга маки және 3 дана салқын Coca-Cola (1 л).',
+          ru: 'Главный праздничный набор для новогоднего стола: щедрая Филадельфия с лососем, свежие маки с сёмгой и 3 бутылки охлаждённой Coca-Cola (1 л).'
+        },
+        contents: {
+          kk: ['Coca-Cola (1 л): 3 дана', 'Филадельфия: 20 дана', 'Семга маки: 10 дана', 'Соевый соус (халал), имбирь, васаби'],
+          ru: ['Coca-Cola (1 л): 3 шт', 'Филадельфия: 20 шт', 'Сёмга маки: 10 шт', 'Соевый соус (халяль), имбирь, васаби']
+        }
+      },
+      {
+        id: 'set-family',
+        featured: false,
+        price: 15490,
+        oldPrice: 17990,
+        pieces: 36,
+        image: IMG_PARTY_SET,
+        name: { kk: 'Сет «Отбасылық»', ru: 'Сет «Семейный»' },
+        desc: {
+          kk: 'Үлкен отбасы мен жылы кешке арналған мінсіз таңдау — ыстық, салқын және веган роллылар бір тақтада.',
+          ru: 'Идеальный выбор для всей семьи: сочетание запечённых, классических и овощных роллов в одном наборе.'
+        },
+        contents: {
+          kk: ['Филадельфия: 8', 'Запеченный лосось: 8', 'Дракон: 8', 'Маки (огурец, авокадо): 12', 'Fanta (1.5 л): 1 дана', 'Спайси соус: 2 дана'],
+          ru: ['Филадельфия: 8', 'Запечённый лосось: 8', 'Дракон: 8', 'Маки (огурец, авокадо): 12', 'Fanta (1.5 л): 1 шт', 'Спайси соус: 2 шт']
+        }
+      },
+      {
+        id: 'set-student',
+        featured: false,
+        price: 7490,
+        oldPrice: 8990,
+        pieces: 20,
+        image: IMG_ROLLS,
+        name: { kk: 'Сет «Студент»', ru: 'Сет «Студенческий»' },
+        desc: {
+          kk: 'Тиімді бағадағы тойымды комбо: екі адамға арналған классикалық роллылар мен Maxi Tea (1 л).',
+          ru: 'Выгодное сытное комбо на двоих: популярная классика и охлаждённый Maxi Tea (1 л).'
+        },
+        contents: {
+          kk: ['Филадельфия Лайт: 8', 'Маки с лососем: 6', 'Маки с огурцом: 6', 'Maxi Tea (1 л): 1 дана', 'Соевый соус: 2 дана'],
+          ru: ['Филадельфия Лайт: 8', 'Маки с лососем: 6', 'Маки с огурцом: 6', 'Maxi Tea (1 л): 1 шт', 'Соевый соус: 2 шт']
+        }
+      },
+      {
+        id: 'set-friends',
+        featured: false,
+        price: 19990,
+        oldPrice: 23490,
+        pieces: 40,
+        image: IMG_PARTY_SET,
+        name: { kk: 'Сет «Достармен»', ru: 'Сет «Для компании»' },
+        desc: {
+          kk: 'Кешкі кездесулерге арналған 40 даналық алып сет! Қытырлақ тунец, угорь және ащы Юмико бірге.',
+          ru: 'Огромный сет на 40 кусочков для весёлой компании: хрустящий тунец, угорь и пикантный Юмико.'
+        },
+        contents: {
+          kk: ['Хрустящий тунец: 8', 'Карамельный угорь: 8', 'Юмико (ащы): 8', 'Калифорния с лососем: 8', 'Когасэ: 8', 'Sprite (2 л): 1 дана', 'Гамадари: 2 дана'],
+          ru: ['Хрустящий тунец: 8', 'Карамельный угорь: 8', 'Юмико (острый): 8', 'Калифорния с лососем: 8', 'Когасэ: 8', 'Sprite (2 л): 1 шт', 'Гамадари: 2 шт']
+        }
+      }
+    ];
+
+    const ROLLS = [
+      {
+        id: 'roll-philadelphia',
+        price: 5290,
+        weight: 245,
+        tags: ['hit'],
+        image: IMG_ROLLS,
+        name: { kk: 'Ролл Филадельфия', ru: 'Ролл Филадельфия' },
+        desc: {
+          kk: 'Мол балғын лосось тілімі, нәзік кілегейлі сыр, қытырлақ қияр және күріш.',
+          ru: 'Щедрый слой свежего лосося, нежный сливочный сыр, хрустящий огурец и рис.'
+        }
+      },
+      {
+        id: 'roll-philadelphia-light',
+        price: 3490,
+        weight: 190,
+        tags: [],
+        image: IMG_ROLLS,
+        name: { kk: 'Ролл Филадельфия Лайт', ru: 'Ролл Филадельфия Лайт' },
+        desc: {
+          kk: 'Классикалық Филадельфияның жеңіл нұсқасы: лосось, кілегейлі сыр және жас қияр.',
+          ru: 'Лёгкая версия классической Филадельфии: свежий лосось, сливочный сыр и огурец.'
+        }
+      },
+      {
+        id: 'roll-crispy-tuna',
+        price: 3890,
+        weight: 190,
+        tags: [],
+        image: IMG_PARTY_SET,
+        name: { kk: 'Ролл Хрустящий тунец', ru: 'Ролл Хрустящий тунец' },
+        desc: {
+          kk: 'Алтын түсті темпура қабығындағы балғын тунец, кілегейлі сыр және авокадо.',
+          ru: 'Свежий тунец, сливочный сыр и авокадо в хрустящей золотистой панировке темпура.'
+        }
+      },
+      {
+        id: 'roll-caramel-eel',
+        price: 4290,
+        weight: 190,
+        tags: [],
+        image: IMG_ROLLS,
+        name: { kk: 'Ролл Карамельный угорь', ru: 'Ролл Карамельный угорь' },
+        desc: {
+          kk: 'Қуырылған жыланбалық (угорь), авокадо, қияр және алкогольсіз халал карамель глазуры мен күнжіт.',
+          ru: 'Обжаренный угорь, авокадо, огурец, кунжут и халяльная карамельная глазурь без алкоголя.'
+        }
+      },
+      {
+        id: 'roll-cheddar',
+        price: 3490,
+        weight: 180,
+        tags: ['hit'],
+        image: IMG_PARTY_SET,
+
+
+        name: { kk: 'Ролл Чеддер', ru: 'Ролл Чеддер' },
+        desc: {
+          kk: 'Ерітілген чеддер ірімшігінің қақпағы, лосось, кілегейлі сыр және қияр (халал нұсқасы).',
+          ru: 'Нежная шапка из плавленого сыра чеддер, лосось, сливочный сыр и огурец (халяль-версия).'
+        }
+      },
+      {
+        id: 'roll-arigato',
+        price: 3090,
+        weight: 150,
+        tags: ['hit'],
+        image: IMG_PARTY_SET,
+        name: { kk: 'Ролл Аригато', ru: 'Ролл Аригато' },
+        desc: {
+          kk: 'Нориге оралған лосось пен тунец, сырлы-қаймақты қақпақпен пісірілген.',
+          ru: 'Запечённый ролл в нори с лососем, тунцом и нежной сливочно-сырной шапочкой.'
+        }
+      },
+      {
+        id: 'roll-tanuki',
+        price: 4190,
+        weight: 200,
+
+
+        tags: [],
+        image: IMG_ROLLS,
+        name: { kk: 'Ролл Тануки', ru: 'Ролл Тануки' },
+        desc: {
+          kk: 'Балғын лосось, авокадо, қияр және қуырылған күнжіт себілген хош иісті ролл.',
+          ru: 'Нежный лосось, спелый авокадо, свежий огурец и обжаренный ароматный кунжут.'
+        }
+      },
+      {
+        id: 'roll-baked-salmon',
+        price: 3490,
+
+
+
+        weight: 170,
+        tags: [],
+        image: IMG_PARTY_SET,
+        name: { kk: 'Ролл Запеченный лосось', ru: 'Ролл Запечённый лосось' },
+        desc: {
+          kk: 'Пеште қызартып пісірілген жылы ролл: лосось, кілегейлі сыр және нәзік сыр соусы.',
+          ru: 'Тёплый ролл, запечённый до румяной корочки: лосось, сливочный сыр и сырный соус.'
+        }
+      },
+      {
+        id: 'roll-yumiko',
+        price: 3990,
+        weight: 190,
+        tags: ['spicy'],
+        image: IMG_PARTY_SET,
+        name: { kk: 'Ролл Юмико', ru: 'Ролл Юмико' },
+        desc: {
+          kk: 'Лосось, тунец, авокадо және ащы спайси соусы қосылған өткір дәмді ролл.',
+          ru: 'Яркий ролл с лососем, тунцом, авокадо и пикантным соусом спайси.'
+        }
+      },
+      {
+        id: 'roll-california-salmon',
+        price: 4790,
+
+
+
+        weight: 190,
+        tags: ['hit'],
+        image: IMG_PARTY_SET,
+        name: { kk: 'Ролл Калифорния с лососем', ru: 'Ролл Калифорния с лососем' },
+        desc: {
+          kk: 'Тобико уылдырығы, балғын лосось, авокадо және қияр (крабсыз, таза балықпен).',
+          ru: 'Свежий лосось, икра тобико, спелый авокадо и огурец (без краба, только рыба).'
+        }
+      },
+      {
+        id: 'roll-dragon',
+        price: 3990,
+        weight: 190,
+
+
+        tags: [],
+        image: IMG_ROLLS,
+        name: { kk: 'Ролл Дракон', ru: 'Ролл Дракон' },
+        desc: {
+          kk: 'Ысталған угорь, авокадо, қияр және тунец жоңқасымен безендірілген классика.',
+          ru: 'Копчёный угорь, нежный авокадо, свежий огурец и стружка тунца сверху.'
+        }
+      },
+      {
+        id: 'roll-mexican',
+        price: 3690,
+        weight: 190,
+        tags: ['hit', 'spicy'],
+        image: IMG_PARTY_SET,
+        name: { kk: 'Ролл Мексиканский', ru: 'Ролл Мексиканский' },
+        desc: {
+          kk: 'Ащы лосось, тобико, қияр және сергітетін халапеньо бұрышы.',
+          ru: 'Острый лосось, хрустящий огурец, тобико и пикантный перец халапеньо.'
+        }
+      },
+      {
+        id: 'roll-kogase',
+        price: 3990,
+        weight: 165,
+        tags: [],
+
+
+        image: IMG_ROLLS,
+        name: { kk: 'Ролл Когасэ', ru: 'Ролл Когасэ' },
+        desc: {
+          kk: 'Отқа сәл қарылған хош иісті лосось, кілегейлі сыр және жас қияр.',
+          ru: 'Слегка опалённый лосось с дымным ароматом, сливочный сыр и свежий огурец.'
+        }
+      },
+      {
+        id: 'maki-salmon',
+        price: 1990,
+        weight: 85,
+        tags: ['maki'],
+        image: IMG_ROLLS,
+        name: { kk: 'Маки с лососем', ru: 'Маки с лососем' },
+        desc: {
+          kk: 'Нори мен дәмделген күрішке оралған балғын лосось.',
+          ru: 'Классические мини-роллы со свежим лососем в листе нори.'
+        }
+      },
+      {
+        id: 'maki-tuna',
+        price: 1990,
+        weight: 85,
+
+
+        tags: ['maki'],
+        image: IMG_ROLLS,
+        name: { kk: 'Маки с тунцом', ru: 'Маки с тунцом' },
+        desc: {
+          kk: 'Нәзік қызыл тунецтен жасалған классикалық маки.',
+          ru: 'Классические маки с нежным филе свежего тунца.'
+        }
+      },
+      {
+        id: 'maki-eel',
+        price: 1990,
+        weight: 85,
+
+
+        tags: ['maki'],
+        image: IMG_ROLLS,
+        name: { kk: 'Маки с угрем', ru: 'Маки с угрем' },
+        desc: {
+          kk: 'Ысталған угорь және күнжіт қосылған дәстүрлі маки.',
+          ru: 'Традиционные маки с копчёным угрём и семенами кунжута.'
+        }
+      },
+      {
+        id: 'maki-avocado',
+        price: 1390,
+        weight: 85,
+
+
+
+        tags: ['maki', 'veg'],
+        image: IMG_PARTY_SET,
+        name: { kk: 'Маки с авокадо', ru: 'Маки с авокадо' },
+        desc: {
+          kk: 'Піскен жұмсақ авокадодан жасалған жеңіл вегетариандық маки.',
+          ru: 'Лёгкие вегетарианские маки со спелым кремовым авокадо.'
+        }
+      },
+      {
+        id: 'maki-cucumber',
+        price: 1190,
+        weight: 85,
+
+
+        tags: ['maki', 'veg'],
+        image: IMG_PARTY_SET,
+        name: { kk: 'Маки с огурцом', ru: 'Маки с огурцом' },
+        desc: {
+          kk: 'Қытырлақ балғын қияр мен нори — тамаша сергітетін таңдау.',
+          ru: 'Освежающие маки с хрустящим свежим огурцом в листе нори.'
+        }
+      }
+    ];
+
+    const DRINK_SIZES = [
+      { key: '0.5', label: '0.5', price: 500 },
+      { key: '1', label: '1', price: 700 },
+      { key: '1.5', label: '1.5', price: 900 },
+      { key: '2', label: '2', price: 1200 }
+    ];
+
+    const DRINKS = [
+      {
+        id: 'drink-cola',
+        accent: 'from-red-600 to-red-900',
+        name: { kk: 'Coca-Cola', ru: 'Coca-Cola' },
+        desc: { kk: 'Классикалық сергітетін газдалған сусын.', ru: 'Классический освежающий газированный напиток.' }
+      },
+      {
+        id: 'drink-fanta',
+
+
+        accent: 'from-orange-500 to-amber-700',
+        name: { kk: 'Fanta', ru: 'Fanta' },
+        desc: { kk: 'Апельсин дәмді газдалған сусын.', ru: 'Яркий газированный напиток со вкусом апельсина.' }
+      },
+      {
+        id: 'drink-sprite',
+        accent: 'from-emerald-500 to-teal-800',
+        name: { kk: 'Sprite', ru: 'Sprite' },
+        desc: { kk: 'Лимон және лайм дәмді сергіткіш сусын.', ru: 'Освежающий напиток со вкусом лимона и лайма.' }
+      },
+      {
+        id: 'drink-maxitea',
+        accent: 'from-amber-500 to-stone-800',
+        name: { kk: 'Maxi Tea', ru: 'Maxi Tea' },
+        desc: { kk: 'Салқындатылған шабдалы дәмді шай.', ru: 'Охлаждённый чай со вкусом персика.' }
+      }
+    ];
+
+    const SAUCES = [
+      {
+        id: 'sauce-wasabi',
+        price: 500,
+        weight: 5,
+        color: 'bg-lime-600',
+        name: { kk: 'Васаби', ru: 'Васаби' },
+        desc: { kk: 'Суши мен роллыға арналған классикалық өткір жасыл паста.', ru: 'Классическая острая зелёная паста к суши и роллам.' }
+      },
+      {
+        id: 'sauce-ginger',
+        price: 400,
+        weight: 30,
+        color: 'bg-rose-200',
+        name: { kk: 'Имбирь', ru: 'Имбирь' },
+        desc: { kk: 'Әр түрлі роллы дәмін тазартатын маринадталған зімбір.', ru: 'Маринованный имбирь, освежающий вкус между роллами.' }
+      },
+      {
+        id: 'sauce-soy',
+        price: 300,
+        weight: 35,
+        color: 'bg-stone-900',
+        name: { kk: 'Соевый соус', ru: 'Соевый соус' },
+        desc: { kk: 'Алкогольсіз, халал-сертификатталған классикалық соя соусы.', ru: 'Классический халяльный соевый соус без алкоголя.' }
+      },
+      {
+        id: 'sauce-gamadari',
+        price: 390,
+
+
+        weight: 30,
+        color: 'bg-amber-200',
+        name: { kk: 'Гамадари', ru: 'Гамадари' },
+        desc: { kk: 'Қуырылған күнжіттен жасалған жұмсақ жаңғақ дәмді соус.', ru: 'Нежный орехово-кунжутный соус с бархатистой текстурой.' }
+      },
+      {
+        id: 'sauce-spicy',
+        price: 390,
+        weight: 30,
+        color: 'bg-orange-400',
+        name: { kk: 'Спайси', ru: 'Спайси' },
+        desc: { kk: 'Өткір бұрыш пен нәзік майонез негізіндегі танымал соус.', ru: 'Популярный пикантный соус на основе майонеза и острого перца.' }
+      },
+      {
+        id: 'sauce-thai',
+        price: 390,
+        weight: 30,
+        color: 'bg-red-500',
+        name: { kk: 'Тайский', ru: 'Тайский' },
+        desc: { kk: 'Тәтті-ащы чили соусы, ыстық роллылармен тамаша үйлеседі.', ru: 'Сладко-острый соус чили, отлично подходит к тёплым роллам.' }
+      },
+      {
+        id: 'sauce-kohaku',
+        price: 390,
+        weight: 30,
+        color: 'bg-orange-700',
+        name: { kk: 'Кохаку', ru: 'Кохаку' },
+        desc: { kk: 'Алкогольсіз дайындалған цитрустық-зімбірлі ерекше соус.', ru: 'Авторский цитрусово-имбирный соус без добавления алкоголя.' }
+      },
+      {
+        id: 'sauce-ketchup',
+        price: 200,
+        weight: 30,
+        color: 'bg-red-700',
+        name: { kk: 'Кетчуп', ru: 'Кетчуп' },
+        desc: { kk: 'Піскен қызанақтан жасалған классикалық тәтті-тұзды кетчуп.', ru: 'Классический томатный кетчуп из спелых помидоров.' }
+      }
+    ];
+
+
+
+
+
+
+
+
+    const EXCLUDED_ROLLS = {
+      kk: [
+        'Ролл Теплый краб (3 490 ₸) — краб/теңіз шаянтектестері',
+        'Ролл Калифорния (4 490 ₸) — краб',
+        'Ролл Прайм (5 190 ₸) — асшаян (креветка)',
+        'Ролл Калифорния хот (4 190 ₸) — краб',
+        'Ролл Окинава (2 590 ₸) — асшаян (креветка)',
+        'Ролл Запеченный краб (3 490 ₸) — краб'
+      ],
+      ru: [
+        'Ролл Тёплый краб (3 490 ₸) — краб/ракообразные',
+        'Ролл Калифорния (4 490 ₸) — краб',
+        'Ролл Прайм (5 190 ₸) — креветка',
+        'Ролл Калифорния хот (4 190 ₸) — краб',
+        'Ролл Окинава (2 590 ₸) — креветка',
+        'Ролл Запечённый краб (3 490 ₸) — краб'
+      ]
+    };
+
+
+
+    const EXCLUDED_SAUCES = {
+      kk: [
+        'Унаги (390 ₸) — дәстүрлі рецептінде мирин/күріш шарабы жиі болады',
+        'Хойсин (390 ₸) — дәстүрлі рецептінде шарап қосылуы мүмкін',
+        'Шогояки (600 ₸) — дәстүрлі рецептінде саке/мирин бар'
+      ],
+      ru: [
+        'Унаги (390 ₸) — в традиционном рецепте часто используется мирин/рисовое вино',
+        'Хойсин (390 ₸) — может содержать рисовое вино',
+        'Шогояки (600 ₸) — традиционно готовится с саке/мирином'
+      ]
+    };
+
+   x
+    const state = {
+      lang: 'kk',
+      city: 'astana',
+      rollFilter: 'all',
+      searchQuery: '',
+      firstOrderDiscount: true,
+      selectedDrinkSizes: {
+        'drink-cola': '1',
+        'drink-fanta': '1',
+        'drink-sprite': '1',
+        'drink-maxitea': '1'
+      },
+      cart: [], 
+      activeOrder: {
+        id: '2026',
+        step: 0,
+        city: 'astana'
+      }
+    };
+
+    try {
+      const saved = localStorage.getItem('asai_sushi_state_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.lang) state.lang = parsed.lang;
+        if (parsed.city) state.city = parsed.city;
+        if (Array.isArray(parsed.cart)) state.cart = parsed.cart;
+      }
+    } catch (_) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem('asai_sushi_state_v1', JSON.stringify({
+          lang: state.lang,
+          city: state.city,
+          cart: state.cart
+        }));
+      } catch (_) {}
+    }
+
+    function fmt(num) {
+      return Number(num || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    function applyLanguage() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+
+      document.getElementById('promo-banner-text').textContent = t.promoBanner;
+      document.getElementById('halal-top-label').textContent = t.halalTop;
+      document.getElementById('halal-info-link').textContent = t.halalInfoLink;
+      document.getElementById('nav-sets').textContent = t.navSets;
+      document.getElementById('nav-rolls').textContent = t.navRolls;
+      document.getElementById('nav-drinks').textContent = t.navDrinks;
+      document.getElementById('nav-sauces').textContent = t.navSauces;
+      document.getElementById('cart-btn-label').textContent = t.cartBtn;
+      document.getElementById('hero-bonus-badge').textContent = t.heroBonusBadge;
+      document.getElementById('hero-city-eta').textContent = t.heroCityEta(state.city);
+      document.getElementById('hero-title').innerHTML = t.heroTitleHtml;
+      document.getElementById('hero-subtitle').textContent = t.heroSubtitle;
+      document.getElementById('hero-cta-primary').textContent = t.heroCtaPrimary;
+      document.getElementById('hero-cta-secondary').textContent = t.heroCtaSecondary;
+      document.getElementById('flow-heading').textContent = t.flowHeading;
+      document.getElementById('step-1-title').textContent = t.step1;
+
+
+
+      document.getElementById('step-2-title').textContent = t.step2;
+      document.getElementById('step-3-title').textContent = t.step3;
+      document.getElementById('step-4-title').textContent = t.step4;
+      document.getElementById('step-5-title').textContent = t.step5;
+      document.getElementById('sets-eyebrow').textContent = t.setsEyebrow;
+      document.getElementById('sets-heading').textContent = t.setsHeading;
+      document.getElementById('sets-note').textContent = t.setsNote;
+
+
+
+      document.getElementById('rolls-eyebrow').textContent = t.rollsEyebrow;
+      document.getElementById('rolls-heading').textContent = t.rollsHeading;
+      document.getElementById('rolls-subtitle').textContent = t.rollsSubtitle;
+      document.getElementById('menu-search').placeholder = t.searchPlaceholder;
+      document.getElementById('halal-filter-btn').textContent = t.halalFilterBtn;
+      document.getElementById('rolls-empty-text').textContent = t.rollsEmpty;
+      document.getElementById('drinks-eyebrow').textContent = t.drinksEyebrow;
+
+
+
+      document.getElementById('drinks-heading').textContent = t.drinksHeading;
+      document.getElementById('drinks-subtitle').textContent = t.drinksSubtitle;
+      document.getElementById('sauces-eyebrow').textContent = t.saucesEyebrow;
+      document.getElementById('sauces-heading').textContent = t.saucesHeading;
+      document.getElementById('sauces-subtitle').textContent = t.saucesSubtitle;
+      document.getElementById('footer-desc').textContent = t.footerDesc;
+
+      const filterMap = { all: t.filterAll, hit: t.filterHit, spicy: t.filterSpicy, maki: t.filterMaki, veg: t.filterVeg };
+      document.querySelectorAll('.roll-filter-btn').forEach(btn => {
+        const f = btn.dataset.filter;
+        btn.textContent = filterMap[f];
+        if (f === state.rollFilter) {
+          btn.className = 'roll-filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-[#181615] text-white';
+        } else {
+          btn.className = 'roll-filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold transition bg-white border border-stone-200 text-stone-700 hover:border-stone-400';
+        }
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.dataset.lang === state.lang) {
+          btn.className = 'lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition bg-[#181615] text-white';
+        } else {
+          btn.className = 'lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition text-stone-500 hover:text-stone-900';
+        }
+      });
+
+      document.querySelectorAll('.city-btn').forEach(btn => {
+        btn.textContent = btn.dataset.city === 'astana' ? t.cityAstana : t.cityAlmaty;
+        if (btn.dataset.city === state.city) {
+          btn.className = 'city-btn px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition bg-white text-[#181615] shadow-sm';
+        } else {
+          btn.className = 'city-btn px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold transition text-stone-500 hover:text-stone-900';
+        }
+      });
+
+      document.getElementById('cart-title').textContent = t.cartTitle;
+      document.getElementById('cart-city-label').textContent = t.heroCityEta(state.city);
+      document.getElementById('cart-empty-title').textContent = t.cartEmptyTitle;
+      document.getElementById('cart-empty-desc').textContent = t.cartEmptyDesc;
+      document.getElementById('discount-title').textContent = t.discountTitle;
+      document.getElementById('discount-desc').textContent = t.discountDesc;
+      document.getElementById('checkout-heading').textContent = t.checkoutHeading;
+      document.getElementById('label-name').textContent = t.labelName;
+      document.getElementById('input-name').placeholder = t.placeholderName;
+      document.getElementById('label-phone').textContent = t.labelPhone;
+      document.getElementById('label-address').textContent = t.labelAddress;
+      document.getElementById('input-address').placeholder = state.city === 'astana' ? t.placeholderAddressAstana : t.placeholderAddressAlmaty;
+      document.getElementById('label-payment').textContent = t.labelPayment;
+      const paySel = document.getElementById('input-payment');
+
+
+
+
+      paySel.options[0].text = t.payKaspi;
+      paySel.options[1].text = t.payCard;
+      paySel.options[2].text = t.payCash;
+      document.getElementById('summary-subtotal-label').textContent = t.summarySubtotal;
+      document.getElementById('summary-discount-label').textContent = t.summaryDiscount;
+      document.getElementById('summary-delivery-label').textContent = t.summaryDelivery;
+      document.getElementById('summary-delivery').textContent = t.freeDelivery;
+
+
+
+      document.getElementById('summary-total-label').textContent = t.summaryTotal;
+      document.getElementById('place-order-btn').textContent = t.placeOrder;
+
+      document.getElementById('halal-modal-title').textContent = t.halalModalTitle;
+      document.getElementById('halal-modal-intro').textContent = t.halalModalIntro;
+      document.getElementById('halal-removed-rolls-title').textContent = t.halalRemovedRollsTitle;
+      document.getElementById('halal-removed-sauces-title').textContent = t.halalRemovedSaucesTitle;
+      document.getElementById('halal-ok-btn').textContent = t.halalOk;
+      document.getElementById('halal-removed-rolls-list').innerHTML = EXCLUDED_ROLLS[state.lang].map(x => `<li>${x}</li>`).join('');
+      document.getElementById('halal-removed-sauces-list').innerHTML = EXCLUDED_SAUCES[state.lang].map(x => `<li>${x}</li>`).join('');
+
+      renderSets();
+      renderRolls();
+      renderDrinks();
+      renderSauces();
+      renderCart();
+      renderTracker();
+      if (window.lucide) lucide.createIcons();
+    }
+
+
+
+
+
+
+
+    function renderSets() {
+      const t = I18N[state.lang];
+      const featured = SETS.find(s => s.featured);
+      const others = SETS.filter(s => !s.featured);
+
+      document.getElementById('featured-set-container').innerHTML = `
+        <article class="card-lift bg-[#181615] text-white rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-xl border border-stone-800">
+          <div class="lg:col-span-6 relative min-h-[260px]">
+            <img src="${featured.image}" alt="${featured.name[state.lang]}" class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 bg-[#f5b942] text-[#181615] text-xs font-black px-3 py-1.5 rounded-full uppercase tracking-wide shadow">
+              🎄 ${t.newYearBadge}
+            </span>
+          </div>
+          <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-xs text-stone-400 font-semibold mb-2">
+                <span>${featured.pieces} ${state.lang === 'kk' ? 'дана' : 'шт'}</span>
+                <span>•</span>
+                <span class="text-emerald-400">${t.halalTop}</span>
+              </div>
+
+
+
+
+
+
+              <h3 class="text-2xl sm:text-3xl font-black tracking-tight mb-3">${featured.name[state.lang]}</h3>
+              <p class="text-sm text-stone-300 leading-relaxed mb-5">${featured.desc[state.lang]}</p>
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-4 mb-6">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#f5b942] mb-2">${t.setContentsLabel}</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm text-stone-200">
+                  ${featured.contents[state.lang].map(item => `<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#f9623b]"></span>${item}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="text-sm line-through text-stone-500 mr-2">${fmt(featured.oldPrice)}</span>
+                <span class="text-3xl font-black text-white">${fmt(featured.price)}</span>
+              </div>
+              <button type="button" data-add-set="${featured.id}" class="inline-flex items-center gap-2 bg-[#f9623b] hover:bg-[#e44e27] text-white font-extrabold px-6 py-3.5 rounded-full text-sm transition cursor-pointer shadow-lg shadow-orange-600/25">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                ${t.addToCart}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+
+
+
+
+
+      document.getElementById('sets-grid').innerHTML = others.map(set => `
+        <article class="card-lift bg-white rounded-3xl overflow-hidden border border-stone-200/80 flex flex-col">
+          <div class="relative h-52 overflow-hidden">
+            <img src="${set.image}" alt="${set.name[state.lang]}" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 bg-[#181615]/85 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-full">
+              ${set.pieces} ${state.lang === 'kk' ? 'дана' : 'шт'}
+            </span>
+
+
+
+
+
+
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-black text-[#181615] mb-1.5">${set.name[state.lang]}</h3>
+              <p class="text-xs text-stone-500 leading-relaxed mb-3">${set.desc[state.lang]}</p>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                ${set.contents[state.lang].slice(0, 4).map(c => `<span class="text-[11px] bg-stone-100 text-stone-700 px-2 py-1 rounded-lg font-medium">${c}</span>`).join('')}
+                ${set.contents[state.lang].length > 4 ? `<span class="text-[11px] bg-stone-100 text-stone-500 px-2 py-1 rounded-lg">+${set.contents[state.lang].length - 4}</span>` : ''}
+              </div>
+            </div>
+
+
+
+
+            <div class="flex items-center justify-between pt-3 border-t border-stone-100">
+              <div>
+                <span class="block text-[11px] line-through text-stone-400 leading-none">${fmt(set.oldPrice)}</span>
+                <span class="text-lg font-black text-[#181615]">${fmt(set.price)}</span>
+              </div>
+              <button type="button" data-add-set="${set.id}" class="inline-flex items-center gap-1.5 bg-[#181615] hover:bg-[#f9623b] text-white font-bold px-4 py-2.5 rounded-full text-xs transition cursor-pointer">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                ${t.addToCart}
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+
+
+
+
+
+
+      document.querySelectorAll('[data-add-set]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = SETS.find(s => s.id === btn.dataset.addSet);
+          if (!item) return;
+          addToCart({
+            key: item.id,
+            id: item.id,
+            type: 'set',
+            name: item.name,
+            meta: `${item.pieces} ${state.lang === 'kk' ? 'дана' : 'шт'}`,
+            price: item.price,
+            image: item.image
+          });
+        });
+      });
+
+
+
+
+
+
+
+    }
+
+    function renderRolls() {
+      const t = I18N[state.lang];
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = ROLLS.filter(r => {
+        const matchesFilter = state.rollFilter === 'all' || r.tags.includes(state.rollFilter);
+        const matchesSearch = !q ||
+          r.name.kk.toLowerCase().includes(q) ||
+          r.name.ru.toLowerCase().includes(q) ||
+          r.desc.kk.toLowerCase().includes(q) ||
+          r.desc.ru.toLowerCase().includes(q);
+        return matchesFilter && matchesSearch;
+      });
+
+      const grid = document.getElementById('rolls-grid');
+      const empty = document.getElementById('rolls-empty');
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+
+
+
+
+        
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(r => `
+        <article class="card-lift bg-white rounded-3xl overflow-hidden border border-stone-200/80 flex flex-col">
+          <div class="relative h-44 bg-stone-100 overflow-hidden">
+            <img src="${r.image}" alt="${r.name[state.lang]}" class="w-full h-full object-cover" />
+            <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1">
+              ${r.tags.includes('hit') ? `<span class="bg-[#f9623b] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">🔥 ${t.hitBadge}</span>` : ''}
+              ${r.tags.includes('spicy') ? `<span class="bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">🌶 ${t.spicyBadge}</span>` : ''}
+              ${r.tags.includes('veg') ? `<span class="bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">🌱 ${t.vegBadge}</span>` : ''}
+            </div>
+            <span class="absolute bottom-2.5 right-2.5 bg-white/90 backdrop-blur-sm text-stone-700 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              ${r.weight} ${t.gram}
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-black text-[#181615] mb-1">${r.name[state.lang]}</h3>
+              <p class="text-xs text-stone-500 leading-relaxed mb-3">${r.desc[state.lang]}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2.5 border-t border-stone-100">
+              <span class="text-base font-black text-[#181615]">${fmt(r.price)}</span>
+              <button type="button" data-add-roll="${r.id}" class="inline-flex items-center gap-1 bg-stone-100 hover:bg-[#f9623b] hover:text-white text-[#181615] font-bold px-3.5 py-2 rounded-full text-xs transition cursor-pointer">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                ${t.addToCart}
+              </button>
+            </div>
+          </div>
+
+
+
+
+        </article>
+      `).join('');
+
+      document.querySelectorAll('[data-add-roll]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = ROLLS.find(r => r.id === btn.dataset.addRoll);
+          if (!item) return;
+          addToCart({
+            key: item.id,
+            id: item.id,
+            type: 'roll',
+            name: item.name,
+            meta: `${item.weight} ${t.gram}`,
+            price: item.price,
+            image: item.image
+          });
+        });
+      });
+    }
+
+    function renderDrinks() {
+      const t = I18N[state.lang];
+      document.getElementById('drinks-grid').innerHTML = DRINKS.map(d => {
+        const activeSize = state.selectedDrinkSizes[d.id] || '1';
+        const sizeObj = DRINK_SIZES.find(s => s.key === activeSize) || DRINK_SIZES[1];
+        return `
+          <article class="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="h-24 rounded-xl bg-gradient-to-br ${d.accent} flex items-center justify-between px-4 mb-3.5 shadow-inner">
+                <div>
+                  <span class="block text-xl font-black text-white tracking-tight">${d.name[state.lang]}</span>
+                  <span class="text-xs text-white/80 font-semibold">${sizeObj.label} ${t.liter}</span>
+                </div>
+                <i data-lucide="cup-soda" class="w-8 h-8 text-white/85"></i>
+              </div>
+              <p class="text-xs text-stone-300 mb-3">${d.desc[state.lang]}</p>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1.5">${t.selectVolume}</p>
+              <div class="grid grid-cols-4 gap-1 mb-4">
+                ${DRINK_SIZES.map(sz => `
+                  <button
+                    type="button"
+                    data-drink-size="${d.id}|${sz.key}"
+                    class="py-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${sz.key === activeSize ? 'bg-[#f9623b] text-white' : 'bg-white/10 text-stone-300 hover:bg-white/20'}"
+                  >${sz.label}${t.liter}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-white/10">
+              <span class="text-lg font-black text-white">${fmt(sizeObj.price)}</span>
+              <button type="button" data-add-drink="${d.id}" class="inline-flex items-center gap-1 bg-white hover:bg-[#f9623b] text-[#181615] hover:text-white font-bold px-3.5 py-2 rounded-full text-xs transition cursor-pointer">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                ${t.addToCart}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-drink-size]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [id, sz] = btn.dataset.drinkSize.split('|');
+          state.selectedDrinkSizes[id] = sz;
+          renderDrinks();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+
+      document.querySelectorAll('[data-add-drink]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const d = DRINKS.find(x => x.id === btn.dataset.addDrink);
+          if (!d) return;
+          const szKey = state.selectedDrinkSizes[d.id] || '1';
+          const szObj = DRINK_SIZES.find(s => s.key === szKey);
+          addToCart({
+            key: `${d.id}-${szKey}`,
+            id: d.id,
+            type: 'drink',
+            name: { kk: `${d.name.kk} (${szObj.label} л)`, ru: `${d.name.ru} (${szObj.label} л)` },
+            meta: `${szObj.label} ${t.liter}`,
+            price: szObj.price,
+            image: IMG_SAUCES_DRINKS
+          });
+        });
+      });
+    }
+
+    function renderSauces() {
+      const t = I18N[state.lang];
+      document.getElementById('sauces-grid').innerHTML = SAUCES.map(s => `
+        <article class="card-lift bg-white rounded-3xl p-4 border border-stone-200/80 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-12 h-12 rounded-2xl ${s.color} border-2 border-stone-200 shadow-inner flex items-center justify-center">
+                <span class="w-4 h-4 rounded-full bg-white/30"></span>
+              </div>
+              <span class="text-[11px] font-bold text-stone-500 bg-stone-100 px-2.5 py-1 rounded-full">${s.weight} ${t.gram}</span>
+            </div>
+            <h3 class="text-sm font-black text-[#181615] mb-1">${s.name[state.lang]}</h3>
+            <p class="text-xs text-stone-500 leading-relaxed mb-4">${s.desc[state.lang]}</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-stone-100">
+            <span class="text-base font-black text-[#181615]">${fmt(s.price)}</span>
+            <button type="button" data-add-sauce="${s.id}" class="inline-flex items-center gap-1 bg-stone-100 hover:bg-[#f9623b] hover:text-white text-[#181615] font-bold px-3.5 py-2 rounded-full text-xs transition cursor-pointer">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              ${t.addToCart}
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('[data-add-sauce]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = SAUCES.find(s => s.id === btn.dataset.addSauce);
+          if (!item) return;
+          addToCart({
+            key: item.id,
+            id: item.id,
+            type: 'sauce',
+            name: item.name,
+            meta: `${item.weight} ${t.gram}`,
+            price: item.price,
+            image: IMG_SAUCES_DRINKS
+          });
+        });
+      });
+    }
+
+    function addToCart(entry) {
+      const existing = state.cart.find(c => c.key === entry.key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ ...entry, qty: 1 });
+      }
+      saveState();
+      renderCart();
+      showToast(`${entry.name[state.lang]} — ${I18N[state.lang].addedToast}`);
+    }
+
+    function updateQty(key, delta) {
+      const idx = state.cart.findIndex(c => c.key === key);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveState();
+      renderCart();
+    }
+
+    function renderCart() {
+      const t = I18N[state.lang];
+      const count = state.cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('cart-count-badge').textContent = count;
+
+      const listEl = document.getElementById('cart-items-list');
+      const emptyEl = document.getElementById('cart-empty-state');
+      const discountBox = document.getElementById('discount-box');
+
+
+
+      const formEl = document.getElementById('checkout-form');
+      const footerEl = document.getElementById('cart-footer');
+
+      if (!state.cart.length) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        discountBox.classList.add('hidden');
+        formEl.classList.add('hidden');
+        footerEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      discountBox.classList.remove('hidden');
+      formEl.classList.remove('hidden');
+      footerEl.classList.remove('hidden');
+
+      listEl.innerHTML = state.cart.map(item => `
+        <div class="flex items-center gap-3 bg-stone-50 rounded-2xl p-2.5 border border-stone-200/70">
+          <img src="${item.image}" alt="" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h4 class="text-xs font-extrabold text-[#181615] truncate">${item.name[state.lang]}</h4>
+            <p class="text-[11px] text-stone-500">${item.meta} • ${fmt(item.price)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-white border border-stone-200 rounded-full px-1.5 py-1 shrink-0">
+            <button type="button" data-qty-key="${item.key}" data-qty-delta="-1" class="w-6 h-6 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-700 font-bold cursor-pointer">−</button>
+            <span class="w-5 text-center text-xs font-extrabold">${item.qty}</span>
+            <button type="button" data-qty-key="${item.key}" data-qty-delta="1" class="w-6 h-6 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-700 font-bold cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-qty-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          updateQty(btn.dataset.qtyKey, Number(btn.dataset.qtyDelta));
+        });
+      });
+
+      const subtotal = state.cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const discount = state.firstOrderDiscount ? Math.round(subtotal * 0.30) : 0;
+      const total = subtotal - discount;
+
+      document.getElementById('summary-subtotal').textContent = fmt(subtotal);
+      document.getElementById('summary-discount').textContent = '-' + fmt(discount);
+      document.getElementById('summary-discount-row').classList.toggle('hidden', !state.firstOrderDiscount);
+      document.getElementById('summary-total').textContent = fmt(total);
+    }
+
+    function renderTracker() {
+      const t = I18N[state.lang];
+      document.getElementById('tracker-badge').textContent = `${t.orderPrefix} ${state.activeOrder.id}`;
+      document.getElementById('tracker-title').textContent = t.trackerTitle;
+      document.getElementById('tracker-eta-label').textContent = t.trackerEtaLabel;
+      document.getElementById('tracker-city-label').textContent = t.trackerCityLabel;
+      document.getElementById('tracker-city-value').textContent = state.activeOrder.city === 'astana' ? t.cityAstana : t.cityAlmaty;
+      document.getElementById('tracker-next-step-btn').textContent = t.trackerNextStep;
+      document.getElementById('tracker-close-footer-btn').textContent = t.trackerClose;
+
+      const etas = ['35–45 мин', '25–35 мин', '10–15 мин', '0 мин ✓'];
+      document.getElementById('tracker-eta-value').textContent = etas[state.activeOrder.step] || '35–45 мин';
+
+      document.getElementById('tracker-steps').innerHTML = t.trackerSteps.map((st, idx) => {
+        const done = idx <= state.activeOrder.step;
+        return `
+          <div class="flex items-start gap-3 p-3 rounded-2xl border ${done ? 'bg-emerald-50/70 border-emerald-200' : 'bg-stone-50 border-stone-200/70 opacity-60'}">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${done ? 'bg-emerald-600 text-white' : 'bg-stone-200 text-stone-500'}">
+              ${done ? '✓' : idx + 1}
+            </span>
+            <div>
+              <p class="text-sm font-extrabold ${done ? 'text-emerald-950' : 'text-stone-700'}">${st.title}</p>
+              <p class="text-xs ${done ? 'text-emerald-800' : 'text-stone-500'}">${st.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // 6. EVENT LISTENERS
+    // =========================================================
+    function openCart() {
+      document.getElementById('cart-overlay').classList.remove('hidden');
+    }
+    function closeCart() {
+      document.getElementById('cart-overlay').classList.add('hidden');
+    }
+    function openTracker() {
+      renderTracker();
+      document.getElementById('tracker-modal').classList.remove('hidden');
+    }
+    function closeTracker() {
+      document.getElementById('tracker-modal').classList.add('hidden');
+    }
+    function openHalalModal() {
+      document.getElementById('halal-modal').classList.remove('hidden');
+    }
+    function closeHalalModal() {
+      document.getElementById('halal-modal').classList.add('hidden');
+    }
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCart);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+    document.getElementById('cart-backdrop').addEventListener('click', closeCart);
+
+    document.getElementById('close-tracker-btn').addEventListener('click', closeTracker);
+    document.getElementById('tracker-close-footer-btn').addEventListener('click', closeTracker);
+    document.getElementById('tracker-backdrop').addEventListener('click', closeTracker);
+    document.getElementById('tracker-next-step-btn').addEventListener('click', () => {
+      state.activeOrder.step = (state.activeOrder.step + 1) % 4;
+      fetch(`/api/orders/${state.activeOrder.id}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ step: state.activeOrder.step })
+      }).catch(() => {});
+      renderTracker();
+    });
+
+    document.getElementById('open-halal-modal-top').addEventListener('click', openHalalModal);
+    document.getElementById('open-halal-modal-menu').addEventListener('click', openHalalModal);
+    document.getElementById('close-halal-modal-btn').addEventListener('click', closeHalalModal);
+    document.getElementById('halal-ok-btn').addEventListener('click', closeHalalModal);
+    document.getElementById('halal-backdrop').addEventListener('click', closeHalalModal);
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.lang = btn.dataset.lang;
+        saveState();
+        applyLanguage();
+      });
+    });
+
+    document.querySelectorAll('.city-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.city = btn.dataset.city;
+        state.activeOrder.city = state.city;
+        saveState();
+        applyLanguage();
+      });
+    });
+
+    document.querySelectorAll('.roll-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.rollFilter = btn.dataset.filter;
+        applyLanguage();
+      });
+    });
+
+    document.getElementById('menu-search').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderRolls();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('first-order-toggle').addEventListener('change', (e) => {
+      state.firstOrderDiscount = e.target.checked;
+      renderCart();
+    });
+
+    document.querySelectorAll('.flow-step').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.step;
+        if (target === 'open-cart') openCart();
+        else if (target === 'open-tracker') openTracker();
+        else {
+          const el = document.getElementById(target);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!state.cart.length) return;
+      const payload = {
+        customer_name: document.getElementById('input-name').value.trim(),
+        phone: document.getElementById('input-phone').value.trim(),
+        address: document.getElementById('input-address').value.trim(),
+        payment_method: document.getElementById('input-payment').value,
+        city: state.city,
+        lang: state.lang,
+        first_order_discount: state.firstOrderDiscount,
+        items: state.cart
+      };
+
+
+
+
+
+
+      
+      fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(r => r.ok ? r.json() : Promise.reject(new Error('API error')))
+        .then(data => {
+          state.activeOrder = {
+            id: String(data.order_id),
+            step: 0,
+            city: state.city
+          };
+        })
+        .catch(() => {
+          state.activeOrder = {
+            id: String(Math.floor(1000 + Math.random() * 9000)),
+            step: 0,
+            city: state.city
+          };
+        })
+        .finally(() => {
+          state.cart = [];
+          saveState();
+          renderCart();
+          closeCart();
+          openTracker();
+          showToast(I18N[state.lang].orderSuccessToast);
+        });
+    });
+
+    // Init
+    applyLanguage();
+  </script>
+</body>
+</html>
